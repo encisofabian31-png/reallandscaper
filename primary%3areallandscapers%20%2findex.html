@@ -1,0 +1,997 @@
+
+# Create the main index.html with your story and updated content
+index_html = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cut The Crap Landscaping | Real Tools for Real Landscapers</title>
+    <meta name="description" content="Stop breaking your back for peanuts. Real tools and honest advice for residential landscapers who want to make more money without working harder.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --green-dark: #1a472a;
+            --green-main: #2d5a3d;
+            --green-light: #4a7c59;
+            --accent: #f4a261;
+            --accent-hover: #e76f51;
+            --dark: #1a1a1a;
+            --light: #f5f5f5;
+            --white: #ffffff;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+        
+        /* Navigation */
+        nav {
+            background: var(--green-dark);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .mobile-menu {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-main) 100%);
+            color: white;
+            padding: 8rem 5% 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(244, 162, 97, 0.4);
+            margin: 0.5rem;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 162, 97, 0.6);
+        }
+        
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            box-shadow: none;
+        }
+        
+        .cta-button.secondary:hover {
+            background: white;
+            color: var(--green-dark);
+        }
+        
+        /* Story Section */
+        .story-section {
+            padding: 4rem 5%;
+            background: white;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .story-box {
+            background: var(--light);
+            border-left: 5px solid var(--accent);
+            padding: 2rem;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 2rem;
+        }
+        
+        .story-box h2 {
+            color: var(--green-dark);
+            margin-bottom: 1rem;
+            font-size: 1.75rem;
+        }
+        
+        .story-box p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .highlight {
+            background: rgba(244, 162, 97, 0.2);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        /* Pain Points Section */
+        .pain-points {
+            padding: 4rem 5%;
+            background: var(--light);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--green-dark);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+        
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .pain-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            border-top: 4px solid var(--accent);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .pain-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .pain-card h3 {
+            color: var(--green-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .pain-card p {
+            color: #555;
+        }
+        
+        /* Calculator Section */
+        .calculator-section {
+            padding: 4rem 5%;
+            background: var(--green-dark);
+            color: white;
+        }
+        
+        .calculator-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            color: var(--dark);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .calculator-container h2 {
+            text-align: center;
+            color: var(--green-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .calculator-container > p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+        
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--green-dark);
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--green-main);
+        }
+        
+        .calc-button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .calc-button:hover {
+            background: var(--accent-hover);
+        }
+        
+        .result-box {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 8px;
+            display: none;
+            border: 2px solid var(--green-light);
+        }
+        
+        .result-box.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .result-box h3 {
+            color: var(--green-dark);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #ddd;
+            font-size: 1.05rem;
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--green-dark);
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 2px solid var(--accent);
+        }
+        
+        .warning {
+            background: rgba(231, 111, 81, 0.1);
+            border-left: 4px solid var(--accent-hover);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+        }
+        
+        /* Resources Section */
+        .resources {
+            padding: 4rem 5%;
+            background: white;
+        }
+        
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .resource-card {
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            background: white;
+        }
+        
+        .resource-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--green-main);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .resource-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .resource-card:hover {
+            border-color: var(--green-main);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(-3px);
+        }
+        
+        .resource-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .resource-card h3 {
+            color: var(--green-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .resource-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .resource-link {
+            display: inline-block;
+            color: var(--green-main);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--green-main);
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+        
+        .resource-link:hover {
+            background: var(--green-main);
+            color: white;
+        }
+        
+        /* Blog Preview Section */
+        .blog-preview {
+            padding: 4rem 5%;
+            background: var(--light);
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .blog-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        
+        .blog-content {
+            padding: 1.5rem;
+        }
+        
+        .blog-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .blog-card h3 {
+            color: var(--green-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .blog-card p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        
+        .read-more {
+            color: var(--green-main);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Email Capture */
+        .email-section {
+            padding: 4rem 5%;
+            background: var(--green-dark);
+            color: white;
+            text-align: center;
+        }
+        
+        .email-box {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .email-box h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .email-box > p {
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .email-form {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .email-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+        }
+        
+        .email-form button {
+            padding: 1rem 2rem;
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+        
+        .email-form button:hover {
+            background: var(--accent-hover);
+            transform: scale(1.05);
+        }
+        
+        .trust-badge {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 5% 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .email-form {
+                flex-direction: column;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            .calculator-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Cut The Crap <span>Landscaping</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html#story">My Story</a></li>
+                <li><a href="index.html#calculator">Calculator</a></li>
+                <li><a href="tools.html">Tools</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="index.html#newsletter">Newsletter</a></li>
+            </ul>
+            <div class="mobile-menu">☰</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Stop Breaking Your Back for Peanuts</h1>
+            <p>Real tools and honest advice for residential landscapers who are tired of cheap clients and crap pay. Built by someone who's actually been there.</p>
+            <a href="#calculator" class="cta-button">See What You Should Be Charging</a>
+            <a href="#story" class="cta-button secondary">Read My Story</a>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section" id="story">
+        <div class="container">
+            <div class="story-box">
+                <h2>My Story (The Real One)</h2>
+                <p>I'm not some business guru or landscaping company owner. I'm just a guy who was helping my neighbor with his residential route, doing the most for people who didn't pay enough.</p>
+                
+                <p>Day after day, I'd be out there in the heat, running from house to house, dealing with clients who wanted champagne service on a beer budget. You know the type — <span class="highlight">"Can you just trim this one bush?"</span> (takes 45 minutes) or <span class="highlight">"I'll pay you next week, I promise."</span></p>
+                
+                <p>One day I actually sat down and did the math. After gas, equipment wear, and the hours I was putting in, I was making something stupid like <span class="highlight">$8.50 an hour</span>. Less than minimum wage. For skilled labor. In 90-degree heat.</p>
+                
+                <p>That's when I realized: <strong>The problem wasn't the work. It was the system.</strong></p>
+                
+                <p>I started looking for tools to work smarter — route planners, contract templates, better equipment. Found a bunch of corporate BS written by people who've never touched a weed whacker.</p>
+                
+                <p>So I built this. For us. The people actually doing the work.</p>
+                
+                <p style="margin-top: 1.5rem; font-style: italic; color: var(--green-light);">— The guy who got tired of being broke</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Points Section -->
+    <section class="pain-points" id="problems">
+        <div class="container" style="max-width: 1200px;">
+            <h2 class="section-title">Sound Familiar?</h2>
+            <p class="section-subtitle">If you're nodding your head, you're in the right place.</p>
+            <div class="pain-grid">
+                <div class="pain-card">
+                    <h3>🤡 "Can You Just..." Clients</h3>
+                    <p>They want champagne service on a beer budget. Always asking for "just one more thing" that takes an hour. Then they "forget" to pay.</p>
+                </div>
+                <div class="pain-card">
+                    <h3>⏰ 12-Hour Days, $200 Pay</h3>
+                    <p>Running routes all day, but after gas and equipment, you're making less than minimum wage. And that's on a good day.</p>
+                </div>
+                <div class="pain-card">
+                    <h3>📍 Inefficient Routes</h3>
+                    <p>Driving 20 minutes between jobs, backtracking across town, wasting time and gas money because there's no plan.</p>
+                </div>
+                <div class="pain-card">
+                    <h3>📝 No Contracts</h3>
+                    <p>Clients canceling last minute, refusing to pay, or claiming "you missed a spot" to get a discount. No protection.</p>
+                </div>
+                <div class="pain-card">
+                    <h3>🛠️ Broken Equipment</h3>
+                    <p>Using beat-up tools because you can't afford upgrades, slowing you down even more. Vicious cycle.</p>
+                </div>
+                <div class="pain-card">
+                    <h3>😰 No Time Off</h3>
+                    <p>If you don't work, you don't eat. No vacation, no sick days, just grind until you burn out or break down.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Calculator -->
+    <section class="calculator-section" id="calculator">
+        <div class="calculator-container">
+            <h2>💰 The Reality Check Calculator</h2>
+            <p>Find out what you're actually making per hour (and why you need to raise prices yesterday)</p>
+            
+            <div class="input-group">
+                <label>Average Price Per Lawn ($)</label>
+                <input type="number" id="pricePerLawn" placeholder="35" value="35">
+            </div>
+            
+            <div class="input-group">
+                <label>Lawns Per Day</label>
+                <input type="number" id="lawnsPerDay" placeholder="8" value="8">
+            </div>
+            
+            <div class="input-group">
+                <label>Hours Worked Per Day (including drive time)</label>
+                <input type="number" id="hoursPerDay" placeholder="10" value="10">
+            </div>
+            
+            <div class="input-group">
+                <label>Gas & Expenses Per Day ($)</label>
+                <input type="number" id="expensesPerDay" placeholder="40" value="40">
+            </div>
+            
+            <button class="calc-button" onclick="calculateRate()">Calculate My Real Rate</button>
+            
+            <div class="result-box" id="resultBox">
+                <h3>Your Numbers (The Truth)</h3>
+                <div class="result-item">
+                    <span>Gross Revenue:</span>
+                    <span id="grossRevenue">$0</span>
+                </div>
+                <div class="result-item">
+                    <span>After Expenses:</span>
+                    <span id="netRevenue">$0</span>
+                </div>
+                <div class="result-item">
+                    <span>Real Hourly Rate:</span>
+                    <span id="hourlyRate">$0/hr</span>
+                </div>
+                <div class="result-item">
+                    <span>You Should Charge:</span>
+                    <span id="suggestedPrice">$0</span>
+                </div>
+                <div class="warning" id="warningBox" style="display: none;">
+                    <strong>⚠️ Reality Check:</strong> You're making less than minimum wage. Time to fire the cheap clients and raise your rates.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="resources" id="resources">
+        <div class="container" style="max-width: 1200px;">
+            <h2 class="section-title">Tools That Actually Work</h2>
+            <p class="section-subtitle">No BS recommendations. Only stuff I've used or thoroughly researched.</p>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">📄</div>
+                    <h3>Contract Templates</h3>
+                    <p>Stop getting screwed by scope creep and non-payment. Simple contracts that protect you.</p>
+                    <a href="tools.html#contracts" class="resource-link">Get Templates</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">🗺️</div>
+                    <h3>Route Optimizer</h3>
+                    <p>Cut driving time by 40%. Plan efficient routes and fit 2-3 more lawns in your day.</p>
+                    <a href="tools.html#routing" class="resource-link">Optimize Routes</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">🛒</div>
+                    <h3>Equipment Reviews</h3>
+                    <p>Honest reviews of mowers, trimmers, and tools that save time and don't break the bank.</p>
+                    <a href="tools.html#equipment" class="resource-link">See Reviews</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">💳</div>
+                    <h3>Payment Systems</h3>
+                    <p>Get paid upfront or automatically. No more chasing checks or "I'll pay you next week."</p>
+                    <a href="tools.html#payments" class="resource-link">Set Up Payments</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">🎯</div>
+                    <h3>Find Better Clients</h3>
+                    <p>Where to advertise to attract homeowners who actually value quality work and pay on time.</p>
+                    <a href="blog.html#better-clients" class="resource-link">Read Guide</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">📈</div>
+                    <h3>Growth Playbook</h3>
+                    <p>How to scale from solo operator to crew without losing your mind or quality.</p>
+                    <a href="blog.html#growth" class="resource-link">Read Playbook</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Preview Section -->
+    <section class="blog-preview">
+        <div class="container" style="max-width: 1200px;">
+            <h2 class="section-title">Latest from the Blog</h2>
+            <p class="section-subtitle">Real stories, real numbers, real advice.</p>
+            <div class="blog-grid">
+                <a href="blog.html#post1" class="blog-card">
+                    <div class="blog-content">
+                        <span class="blog-tag">STORY</span>
+                        <h3>How I Realized I Made $8.50/Hour (And Almost Quit)</h3>
+                        <p>The day I actually did the math on my neighbor's route, and why it changed everything...</p>
+                        <span class="read-more">Read More →</span>
+                    </div>
+                </a>
+                
+                <a href="blog.html#post2" class="blog-card">
+                    <div class="blog-content">
+                        <span class="blog-tag">TACTICS</span>
+                        <h3>5 Signs You Need to Fire a Client (And How to Do It)</h3>
+                        <p>Not all money is good money. Here's how to identify the clients dragging you down...</p>
+                        <span class="read-more">Read More →</span>
+                    </div>
+                </a>
+                
+                <a href="blog.html#post3" class="blog-card">
+                    <div class="blog-content">
+                        <span class="blog-tag">TOOLS</span>
+                        <h3>The $300 Tool That Saved Me 10 Hours a Week</h3>
+                        <p>Why upgrading from my beat-up trimmer to this battery-powered beast was worth every penny...</p>
+                        <span class="read-more">Read More →</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Email Capture -->
+    <section class="email-section" id="newsletter">
+        <div class="email-box">
+            <h2>Get The "No-BS" Weekly Tips</h2>
+            <p>One email per week. Real advice from the field. No fluff, no sales pitches, just stuff that makes you more money.</p>
+            
+            <form class="email-form" onsubmit="handleSubmit(event)">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Join Free</button>
+            </form>
+            
+            <p class="trust-badge">Join 1,200+ landscapers. Unsubscribe anytime. No spam, ever.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Cut The Crap Landscaping</h4>
+                <p style="color: #aaa; line-height: 1.6;">Real tools and honest advice for residential landscapers who are tired of low pay and difficult clients.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html#calculator">Pricing Calculator</a></li>
+                    <li><a href="tools.html">Tools & Resources</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="#">Affiliate Disclosure</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:hello@cutthecraplandscaping.com">hello@cutthecraplandscaping.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Cut The Crap Landscaping. Built by someone who's been there.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">
+                This site contains affiliate links. We only recommend stuff that actually works.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function calculateRate() {
+            const price = parseFloat(document.getElementById('pricePerLawn').value) || 0;
+            const lawns = parseFloat(document.getElementById('lawnsPerDay').value) || 0;
+            const hours = parseFloat(document.getElementById('hoursPerDay').value) || 0;
+            const expenses = parseFloat(document.getElementById('expensesPerDay').value) || 0;
+            
+            const gross = price * lawns;
+            const net = gross - expenses;
+            const hourly = hours > 0 ? (net / hours).toFixed(2) : 0;
+            
+            // Suggest price for $50/hour target
+            const targetHourly = 50;
+            const suggestedTotal = (targetHourly * hours) + expenses;
+            const suggestedPerLawn = lawns > 0 ? Math.ceil(suggestedTotal / lawns) : 0;
+            
+            document.getElementById('grossRevenue').textContent = '$' + gross.toFixed(0);
+            document.getElementById('netRevenue').textContent = '$' + net.toFixed(0);
+            document.getElementById('hourlyRate').textContent = '$' + hourly + '/hr';
+            document.getElementById('suggestedPrice').textContent = '$' + suggestedPerLawn + '/lawn';
+            
+            const resultBox = document.getElementById('resultBox');
+            const warningBox = document.getElementById('warningBox');
+            resultBox.classList.add('show');
+            
+            // Show warning if making less than $15/hour
+            if (hourly < 15) {
+                warningBox.style.display = 'block';
+            } else {
+                warningBox.style.display = 'none';
+            }
+            
+            // Scroll to results
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Thanks for signing up! Check your email for the first tip.');
+            e.target.reset();
+        }
+        
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Mobile menu toggle (basic)
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            alert('Mobile menu - add dropdown functionality here');
+        });
+    </script>
+</body>
+</html>'''
+
+# Save the updated index.html
+with open('/mnt/kimi/output/index.html', 'w', encoding='utf-8') as f:
+    f.write(index_html)
+
+print("✅ Updated index.html created with your real story!")

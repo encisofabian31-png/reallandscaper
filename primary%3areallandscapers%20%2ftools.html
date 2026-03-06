@@ -1,0 +1,658 @@
+
+# Create the tools.html page with Amazon affiliate links
+tools_html = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools & Resources | Cut The Crap Landscaping</title>
+    <meta name="description" content="Best tools, equipment, and resources for landscaping professionals. Honest reviews and recommendations.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --green-dark: #1a472a;
+            --green-main: #2d5a3d;
+            --green-light: #4a7c59;
+            --accent: #f4a261;
+            --accent-hover: #e76f51;
+            --dark: #1a1a1a;
+            --light: #f5f5f5;
+            --white: #ffffff;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+        
+        /* Navigation */
+        nav {
+            background: var(--green-dark);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .mobile-menu {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-main) 100%);
+            color: white;
+            padding: 7rem 5% 3rem;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .page-header p {
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Tools Grid */
+        .tools-section {
+            padding: 3rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--accent);
+        }
+        
+        .section-header h2 {
+            color: var(--green-dark);
+            font-size: 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .tool-image {
+            height: 200px;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        
+        .tool-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tool-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            width: fit-content;
+        }
+        
+        .tool-tag.budget {
+            background: #2a9d8f;
+            color: white;
+        }
+        
+        .tool-tag.premium {
+            background: #e76f51;
+            color: white;
+        }
+        
+        .tool-content h3 {
+            color: var(--green-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .tool-content p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+        
+        .tool-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--green-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .affiliate-link {
+            display: block;
+            background: var(--accent);
+            color: var(--dark);
+            text-align: center;
+            padding: 0.75rem;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        
+        .affiliate-link:hover {
+            background: var(--accent-hover);
+        }
+        
+        .affiliate-note {
+            font-size: 0.8rem;
+            color: #888;
+            text-align: center;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+        
+        /* Resource Cards */
+        .resource-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .resource-card h3 {
+            color: var(--green-dark);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .resource-card ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .resource-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .resource-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--green-main);
+            font-weight: bold;
+        }
+        
+        .cta-box {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .cta-box p {
+            margin-bottom: 1rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--green-main);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: var(--green-dark);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 5% 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Cut The Crap <span>Landscaping</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html#story">My Story</a></li>
+                <li><a href="index.html#calculator">Calculator</a></li>
+                <li><a href="tools.html">Tools</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="index.html#newsletter">Newsletter</a></li>
+            </ul>
+            <div class="mobile-menu">☰</div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header">
+        <h1>Tools & Resources</h1>
+        <p>Honest recommendations for equipment, software, and resources that actually work. No corporate BS.</p>
+    </header>
+
+    <!-- Equipment Section -->
+    <section class="tools-section" id="equipment">
+        <div class="section-header">
+            <h2>🛒 Essential Equipment</h2>
+        </div>
+        
+        <div class="tools-grid">
+            <!-- Lawn Mower -->
+            <div class="tool-card">
+                <div class="tool-image">🚜</div>
+                <div class="tool-content">
+                    <span class="tool-tag">TOP PICK</span>
+                    <h3>Honda HRN216 Lawn Mower</h3>
+                    <p>Reliable, powerful, and starts on the first pull every time. The Honda GCV170 engine is bulletproof. I've seen these run for 10+ years with basic maintenance.</p>
+                    <div class="tool-price">$549</div>
+                    <a href="https://amzn.to/3EXAMPLE1" class="affiliate-link" target="_blank">Check Price on Amazon</a>
+                    <p class="affiliate-note">Affiliate link - we earn a small commission</p>
+                </div>
+            </div>
+            
+            <!-- Budget Mower -->
+            <div class="tool-card">
+                <div class="tool-image">🚜</div>
+                <div class="tool-content">
+                    <span class="tool-tag budget">BUDGET</span>
+                    <h3>Craftsman M140 Gas Mower</h3>
+                    <p>Best bang for your buck. Not as bulletproof as the Honda, but gets the job done for smaller residential properties. Good starter mower.</p>
+                    <div class="tool-price">$349</div>
+                    <a href="https://amzn.to/3EXAMPLE2" class="affiliate-link" target="_blank">Check Price on Amazon</a>
+                    <p class="affiliate-note">Affiliate link - we earn a small commission</p>
+                </div>
+            </div>
+            
+            <!-- Commercial Mower -->
+            <div class="tool-card">
+                <div class="tool-image">🚜</div>
+                <div class="tool-content">
+                    <span class="tool-tag premium">COMMERCIAL</span>
+                    <h3>Toro TimeMaster 30"</h3>
+                    <p>When you're ready to get serious. Cuts your mowing time in half on large properties. Dual-force blades cut better than anything I've used.</p>
+                    <div class="tool-price">$1,299</div>
+                    <a href="https://amzn.to/3EXAMPLE3" class="affiliate-link" target="_blank">Check Price on Amazon</a>
+                    <p class="affiliate-note">Affiliate link - we earn a small commission</p>
+                </div>
+            </div>
+            
+            <!-- String Trimmer -->
+            <div class="tool-card">
+                <div class="tool-image">🌿</div>
+                <div class="tool-content">
+                    <span class="tool-tag">TOP PICK</span>
+                    <h3>EGO Power+ String Trimmer</h3>
+                    <p>Battery-powered but hits like gas. I was skeptical until I tried it. No more mixing fuel, starts instantly, and has the power for thick weeds. Game changer.</p>
+                    <div class="tool-price">$199</div>
+                    <a href="https://amzn.to/3EXAMPLE4" class="affiliate-link" target="_blank">Check Price on Amazon</a>
+                    <p class="affiliate-note">Affiliate link - we earn a small commission</p>
+                </div>
+            </div>
+            
+            <!-- Gas Trimmer -->
+            <div class="tool-card">
+                <div class="tool-image">🌿</div>
+                <div class="tool-content">
+                    <span class="tool-tag budget">BUDGET GAS</span>
+                    <h3>Remington RM25C Trimmer</h2>
+                    <p>Reliable 2-cycle gas trimmer that won't break the bank. Good for backup or if you're not ready to go battery yet.</p>
+                    <div class="tool-price">$129</div>
+                    <a href="https://amzn.to/3EXAMPLE5" class="affiliate-link" target="_blank">Check Price on Amazon</a>
+                    <p class="affiliate-note">Affiliate link - we earn a small commission</p>
+                </div>
+            </div>
+            
+            <!-- Leaf Blower -->
+            <div class="tool-card">
+                <div class="tool-image">💨</div>
+                <div class="tool-content">
+                    <span class="tool-tag">TOP PICK</span>
+                    <h3>EGO Power+ Leaf Blower</h3>
+                    <p>765 CFM of blowing power. Clears wet leaves and debris like nothing else. Battery lasts for 2-3 properties. No more ear protection from engine noise.</p>
+                    <div class="tool-price">$279</div>
+                    <a href="https://amzn.to/3EXAMPLE6" class="affiliate-link" target="_blank">Check Price on Amazon</a>
+                    <p class="affiliate-note">Affiliate link - we earn a small commission</p>
+                </div>
+            </div>
+            
+            <!-- Hedge Trimmer -->
+            <div class="tool-card">
+                <div class="tool-image">🌳</div>
+                <div class="tool-content">
+                    <span class="tool-tag">TOP PICK</span>
+                    <h3>Black+Decker Hedge Trimmer</h3>
+                    <p>22-inch blade, lightweight, and cuts clean. Perfect for residential hedges and shrubs. The rotating handle saves your wrists on big jobs.</p>
+                    <div class="tool-price">$89</div>
+                    <a href="https://amzn.to/3EXAMPLE7" class="affiliate-link" target="_blank">Check Price on Amazon</a>
+                    <p class="affiliate-note">Affiliate link - we earn a small commission</p>
+                </div>
+            </div>
+            
+            <!-- Edger -->
+            <div class="tool-card">
+                <div class="tool-image">📏</div>
+                <div class="tool-content">
+                    <span class="tool-tag">UPGRADE</span>
+                    <h3>WORX WG896 Electric Edger</h3>
+                    <p>Clean edges make the difference between amateur and pro work. This thing cuts perfect lines every time and pays for itself in 2 jobs.</p>
+                    <div class="tool-price">$99</div>
+                    <a href="https://amzn.to/3EXAMPLE8" class="affiliate-link" target="_blank">Check Price on Amazon</a>
+                    <p class="affiliate-note">Affiliate link - we earn a small commission</p>
+                </div>
+            </div>
+            
+            <!-- Tool Organizer -->
+            <div class="tool-card">
+                <div class="tool-image">🧰</div>
+                <div class="tool-content">
+                    <span class="tool-tag">ORGANIZATION</span>
+                    <h3>Trimmer Rack for Truck</h3>
+                    <p>Stop throwing trimmers in the truck bed. This rack holds 3 tools securely, saves space, and prevents damage. Worth every penny.</p>
+                    <div class="tool-price">$149</div>
+                    <a href="https://amzn.to/3EXAMPLE9" class="affiliate-link" target="_blank">Check Price on Amazon</a>
+                    <p class="affiliate-note">Affiliate link - we earn a small commission</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contracts Section -->
+    <section class="tools-section" id="contracts">
+        <div class="section-header">
+            <h2>📄 Contract Templates</h2>
+        </div>
+        
+        <div class="resource-card">
+            <h3>Why You Need Contracts (Yesterday)</h3>
+            <p>I learned this the hard way. Had a client cancel 4 lawns in a row, then refuse to pay for the last one because "we didn't have an agreement." Lost $140 and a day's work.</p>
+            
+            <ul style="margin: 1.5rem 0;">
+                <li><strong>Scope Protection:</strong> Defines exactly what's included (mowing, edging, blowing) so clients can't add "just one more thing"</li>
+                <li><strong>Payment Terms:</strong> When payment is due, late fees, and what happens if they don't pay</li>
+                <li><strong>Cancellation Policy:</strong> 24-48 hour notice required or they pay anyway</li>
+                <li><strong>Damage Liability:</strong> Protects you from claims about "hidden sprinkler heads" and other BS</li>
+                <li><strong>Seasonal Contracts:</strong> Lock in clients for full season with monthly billing</li>
+            </ul>
+            
+            <div class="cta-box">
+                <p><strong>Get the Complete Contract Template Pack</strong></p>
+                <p>3 templates: Basic Service Agreement, Seasonal Contract, and Cancellation/Non-Payment Notice. Written by someone who's actually dealt with nightmare clients.</p>
+                <a href="#" class="cta-button" onclick="alert('Digital product - set up payment via Gumroad or PayPal')">Get Templates ($19)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Routing Section -->
+    <section class="tools-section" id="routing">
+        <div class="section-header">
+            <h2>🗺️ Route Planning</h2>
+        </div>
+        
+        <div class="resource-card">
+            <h3>Stop Driving in Circles</h3>
+            <p>Before I started planning routes, I was driving 20 minutes between jobs that were 5 minutes apart. Wasted 2+ hours a day in traffic.</p>
+            
+            <h4 style="margin-top: 1.5rem; color: var(--green-dark);">Free Options:</h4>
+            <ul>
+                <li><strong>Google Maps (Multiple Stops):</strong> Add up to 10 stops, drag to reorder. Basic but works.</li>
+                <li><strong>RouteXL:</strong> Free for up to 20 stops. Optimizes order automatically.</li>
+                <li><strong>OptimoRoute Free:</strong> Good for planning a week ahead.</li>
+            </ul>
+            
+            <h4 style="margin-top: 1.5rem; color: var(--green-dark);">Paid (Worth It):</h4>
+            <ul>
+                <li><strong>Route4Me:</strong> $99/month. Optimizes unlimited stops, factors in traffic, integrates with invoicing.</li>
+                <li><strong>Jobber:</strong> $49/month. Route planning + invoicing + CRM in one. Best all-in-one solution.</li>
+            </ul>
+            
+            <div class="cta-box" style="margin-top: 1.5rem;">
+                <p><strong>My Recommendation:</strong> Start with Google Maps + RouteXL free version. When you're doing 15+ lawns/day, upgrade to Jobber.</p>
+                <a href="https://www.jobber.com" class="cta-button" target="_blank">Try Jobber Free</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payments Section -->
+    <section class="tools-section" id="payments">
+        <div class="section-header">
+            <h2>💳 Payment Systems</h2>
+        </div>
+        
+        <div class="tools-grid">
+            <div class="tool-card">
+                <div class="tool-image" style="font-size: 3rem;">💰</div>
+                <div class="tool-content">
+                    <span class="tool-tag">EASIEST</span>
+                    <h3>Square</h3>
+                    <p>Best for beginners. Free card reader, 2.6% + 10¢ per transaction. Instant setup. Clients can pay by card, cash, or check.</p>
+                    <div class="tool-price">Free to start</div>
+                    <a href="https://squareup.com" class="affiliate-link" target="_blank">Get Square Free</a>
+                    <p class="affiliate-note">Free processing up to $1,000 for new users</p>
+                </div>
+            </div>
+            
+            <div class="tool-card">
+                <div class="tool-image" style="font-size: 3rem;">📱</div>
+                <div class="tool-content">
+                    <span class="tool-tag">AUTOMATED</span>
+                    <h3>Stripe + Invoice2go</h3>
+                    <p>Set up recurring billing so clients pay automatically every month. No more chasing checks. Professional invoices.</p>
+                    <div class="tool-price">2.9% + 30¢</div>
+                    <a href="https://invoice.2go.com" class="affiliate-link" target="_blank">Try Invoice2go</a>
+                    <p class="affiliate-note">Best for recurring seasonal contracts</p>
+                </div>
+            </div>
+            
+            <div class="tool-card">
+                <div class="tool-image" style="font-size: 3rem;">🏦</div>
+                <div class="tool-content">
+                    <span class="tool-tag">NO FEES</span>
+                    <h3>ACH Bank Transfer</h3>
+                    <p>For your best clients, offer 5% discount for direct bank transfer. No processing fees, money hits your account in 1-2 days.</p>
+                    <div class="tool-price">$0</div>
+                    <a href="https://www.melio.com" class="affiliate-link" target="_blank">Try Melio (Free)</a>
+                    <p class="affiliate-note">Best for established client relationships</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Cut The Crap Landscaping</h4>
+                <p style="color: #aaa; line-height: 1.6;">Real tools and honest advice for residential landscapers.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#calculator">Calculator</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="#">Affiliate Disclosure</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Cut The Crap Landscaping. Built by someone who's been there.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">
+                This site contains affiliate links. We only recommend stuff that actually works.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>'''
+
+# Save the tools.html file
+with open('/mnt/kimi/output/tools.html', 'w', encoding='utf-8') as f:
+    f.write(tools_html)
+
+print("✅ tools.html created with Amazon affiliate links and equipment recommendations!")
+print("\n🛒 Equipment categories included:")
+print("   - Lawn Mowers (Budget, Mid-range, Commercial)")
+print("   - String Trimmers (Battery & Gas)")
+print("   - Leaf Blowers")
+print("   - Hedge Trimmers")
+print("   - Edgers")
+print("   - Tool Organizers")
+print("   - Payment Systems (Square, Stripe, ACH)")
+print("   - Route Planning Tools")
+print("   - Contract Templates (Digital Product)")
